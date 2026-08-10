@@ -1,0 +1,252 @@
+/* ==========================================
+   STATISTICS SECTION
+========================================== */
+
+.statistics{
+
+    position:relative;
+
+    padding:120px 0;
+
+    background:#081421;
+
+    overflow:hidden;
+
+}
+
+.statistics::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-150px;
+    right:-150px;
+
+    width:320px;
+    height:320px;
+
+    border-radius:50%;
+
+    background:radial-gradient(
+        rgba(20,184,166,.18),
+        transparent 70%
+    );
+
+    filter:blur(40px);
+
+}
+
+.statistics::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-180px;
+    left:-180px;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    background:radial-gradient(
+        rgba(14,165,233,.15),
+        transparent 70%
+    );
+
+    filter:blur(50px);
+
+}
+
+.statistics .container{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.statistics-grid{
+
+    margin-top:70px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap:30px;
+
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.stat-card{
+
+    padding:40px 25px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    text-align:center;
+
+    transition:.45s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        135deg,
+        rgba(20,184,166,.08),
+        transparent
+    );
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+
+.stat-card:hover::before{
+
+    opacity:1;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-12px);
+
+    border-color:rgba(20,184,166,.35);
+
+    box-shadow:
+
+        0 20px 50px rgba(0,0,0,.35);
+
+}
+
+/* ==========================================
+   ICON
+========================================== */
+
+.stat-icon{
+
+    width:82px;
+    height:82px;
+
+    margin:auto;
+
+    margin-bottom:24px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    font-size:2.2rem;
+
+    background:linear-gradient(
+        135deg,
+        #14b8a6,
+        #0ea5e9
+    );
+
+    box-shadow:
+
+        0 15px 35px rgba(20,184,166,.30);
+
+}
+
+/* ==========================================
+   NUMBER
+========================================== */
+
+.stat-card h3{
+
+    font-size:2.8rem;
+
+    color:white;
+
+    margin-bottom:12px;
+
+    font-family:var(--font-title);
+
+}
+
+.counter{
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   LABEL
+========================================== */
+
+.stat-card p{
+
+    color:var(--text-muted);
+
+    line-height:1.7;
+
+    font-size:1rem;
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+    .statistics{
+
+        padding:90px 0;
+
+    }
+
+    .statistics-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .stat-card{
+
+        padding:35px 20px;
+
+    }
+
+    .stat-card h3{
+
+        font-size:2.3rem;
+
+    }
+
+}

@@ -1,0 +1,197 @@
+-- Create Database if not exists
+CREATE DATABASE IF NOT EXISTS `indonesia_explorer` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `indonesia_explorer`;
+
+-- 1. Users Table
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(100) NOT NULL,
+  `email` VARCHAR(100) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `role` ENUM('admin', 'user') NOT NULL DEFAULT 'user',
+  `avatar` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2. Provinces Table
+CREATE TABLE IF NOT EXISTS `provinces` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(100) NOT NULL,
+  `island` VARCHAR(100) NOT NULL,
+  `capital` VARCHAR(100) NOT NULL,
+  `region` VARCHAR(100) DEFAULT NULL,
+  `area_sqkm` DECIMAL(12, 2) DEFAULT 0,
+  `population` INT DEFAULT 0,
+  `spots` JSON DEFAULT NULL,
+  `culinary` JSON DEFAULT NULL,
+  `description` TEXT DEFAULT NULL,
+  `map_svg` TEXT DEFAULT NULL,
+  `image_url` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 3. Destinations Table
+CREATE TABLE IF NOT EXISTS `destinations` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `province_id` INT DEFAULT NULL,
+  `name` VARCHAR(150) NOT NULL,
+  `island` VARCHAR(100) NOT NULL,
+  `category` VARCHAR(100) NOT NULL,
+  `description` TEXT NOT NULL,
+  `overview` TEXT DEFAULT NULL,
+  `ticket_price` DECIMAL(12, 2) DEFAULT 0,
+  `budget` VARCHAR(100) DEFAULT NULL,
+  `operating_hours` VARCHAR(100) DEFAULT '08:00 - 17:00',
+  `best_time` VARCHAR(100) DEFAULT NULL,
+  `activities` JSON DEFAULT NULL,
+  `culinary` JSON DEFAULT NULL,
+  `transport` TEXT DEFAULT NULL,
+  `highlights` JSON DEFAULT NULL,
+  `gmaps_link` VARCHAR(500) DEFAULT NULL,
+  `latitude` DECIMAL(10, 8) DEFAULT NULL,
+  `longitude` DECIMAL(11, 8) DEFAULT NULL,
+  `image_url` VARCHAR(255) DEFAULT NULL,
+  `video_url` VARCHAR(255) DEFAULT NULL,
+  `rating_avg` DECIMAL(3, 2) DEFAULT 0.00,
+  `rating_count` INT DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`province_id`) REFERENCES `provinces`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 4. Cultures Table
+CREATE TABLE IF NOT EXISTS `cultures` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `province_id` INT DEFAULT NULL,
+  `name` VARCHAR(150) NOT NULL,
+  `type` VARCHAR(100) NOT NULL,
+  `origin` VARCHAR(150) DEFAULT NULL,
+  `description` TEXT NOT NULL,
+  `image_url` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`province_id`) REFERENCES `provinces`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 5. Biodiversity Table
+CREATE TABLE IF NOT EXISTS `biodiversity` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(150) NOT NULL,
+  `latin_name` VARCHAR(150) DEFAULT NULL,
+  `type` ENUM('flora', 'fauna') NOT NULL DEFAULT 'fauna',
+  `category_id` VARCHAR(50) DEFAULT NULL,
+  `habitat` VARCHAR(150) NOT NULL,
+  `description` TEXT NOT NULL,
+  `fact` TEXT DEFAULT NULL,
+  `conservation_status` VARCHAR(100) NOT NULL DEFAULT 'Protected',
+  `icon` VARCHAR(50) DEFAULT NULL,
+  `image_url` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 6. Culinary Table
+CREATE TABLE IF NOT EXISTS `culinary` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `province_id` INT DEFAULT NULL,
+  `name` VARCHAR(150) NOT NULL,
+  `origin` VARCHAR(150) DEFAULT NULL,
+  `description` TEXT NOT NULL,
+  `history` TEXT DEFAULT NULL,
+  `ingredients` JSON DEFAULT NULL,
+  `recipe` JSON DEFAULT NULL,
+  `prep_time` VARCHAR(100) DEFAULT NULL,
+  `rating` VARCHAR(50) DEFAULT '4.8 ⭐',
+  `price` DECIMAL(12, 2) DEFAULT 0,
+  `image_url` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`province_id`) REFERENCES `provinces`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 7. Gallery Table
+CREATE TABLE IF NOT EXISTS `gallery` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `title` VARCHAR(150) NOT NULL,
+  `category` VARCHAR(100) DEFAULT 'General',
+  `image_url` VARCHAR(255) NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 8. Festivals Table
+CREATE TABLE IF NOT EXISTS `festivals` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `province_id` INT DEFAULT NULL,
+  `name` VARCHAR(150) NOT NULL,
+  `month` VARCHAR(50) DEFAULT NULL,
+  `date` DATE DEFAULT NULL,
+  `location` VARCHAR(150) NOT NULL,
+  `description` TEXT NOT NULL,
+  `poster_url` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`province_id`) REFERENCES `provinces`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 9. Timeline Table
+CREATE TABLE IF NOT EXISTS `timeline` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `year` VARCHAR(50) NOT NULL,
+  `title` VARCHAR(150) NOT NULL,
+  `description` TEXT NOT NULL,
+  `image_url` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 10. Comments Table
+CREATE TABLE IF NOT EXISTS `comments` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `destination_id` INT NOT NULL,
+  `comment_text` TEXT NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`destination_id`) REFERENCES `destinations`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 11. Ratings Table
+CREATE TABLE IF NOT EXISTS `ratings` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `destination_id` INT NOT NULL,
+  `rating_value` INT NOT NULL CHECK (`rating_value` BETWEEN 1 AND 5),
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY `unique_user_destination_rating` (`user_id`, `destination_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`destination_id`) REFERENCES `destinations`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 12. Favorites Table
+CREATE TABLE IF NOT EXISTS `favorites` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `destination_id` INT NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `unique_user_destination_fav` (`user_id`, `destination_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`destination_id`) REFERENCES `destinations`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 13. News Table
+CREATE TABLE IF NOT EXISTS `news` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `title` VARCHAR(200) NOT NULL,
+  `content` LONGTEXT NOT NULL,
+  `thumbnail_url` VARCHAR(255) DEFAULT NULL,
+  `date` DATE DEFAULT NULL,
+  `category` VARCHAR(100) DEFAULT 'General',
+  `author_id` INT DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`author_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,21 @@
+@import "aos/dist/aos.css";
+@import "./variables.css";
+@import "./base.css";
+@import "./navbar.css";
+@import "./hero.css";
+@import "./search-filter.css";
+@import "./destination.css";
+@import "./modal.css";
+@import "./map.css";
+@import "./province.css";
+@import "./biodiversity.css";
+@import "./culture.css";
+@import "./culture-explorer.css";
+@import "./culinary.css";
+@import "./festivals.css";
+@import "./gallery.css";
+@import "./timeline.css";
+
+@import "./loading.css";
+@import "./footer.css";
+

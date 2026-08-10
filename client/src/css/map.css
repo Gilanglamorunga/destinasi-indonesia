@@ -1,0 +1,387 @@
+/* ==========================================
+   PHASE 7: INTERACTIVE MAP SECTION
+========================================== */
+
+.map-section {
+  padding: 120px 0;
+  background: #06101c;
+  position: relative;
+}
+
+.map-section .container {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* Island Selector Tabs */
+.island-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.island-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: rgba(16, 37, 61, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.35s ease;
+}
+
+.tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+  transition: 0.3s ease;
+}
+
+.island-tab-btn:hover {
+  background: rgba(20, 184, 166, 0.15);
+  color: #fff;
+  border-color: rgba(20, 184, 166, 0.3);
+}
+
+.island-tab-btn.active {
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 25px rgba(20, 184, 166, 0.35);
+}
+
+.island-tab-btn.active .tab-dot {
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+}
+
+/* Map Content Grid (2 columns) */
+.map-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Map Graphic Card */
+.map-graphic-card {
+  background: rgba(13, 30, 48, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 28px;
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.map-graphic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 14px;
+}
+
+.map-pulse {
+  color: #14b8a6;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.map-graphic-header p {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Interactive SVG Graphic */
+.map-hotspots-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.indonesia-interactive-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
+
+.svg-island-group {
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.svg-island-path {
+  fill: rgba(20, 184, 166, 0.15);
+  stroke: rgba(20, 184, 166, 0.4);
+  stroke-width: 2;
+  transition: all 0.35s ease;
+}
+
+.svg-hotspot-pin {
+  fill: #0ea5e9;
+  stroke: #fff;
+  stroke-width: 2;
+  transition: all 0.35s ease;
+}
+
+.svg-island-label {
+  fill: #94a3b8;
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  transition: all 0.35s ease;
+}
+
+.svg-island-group:hover .svg-island-path {
+  fill: rgba(20, 184, 166, 0.35);
+  stroke: #14b8a6;
+}
+
+.svg-island-group:hover .svg-island-label {
+  fill: #fff;
+}
+
+.svg-island-group.active .svg-island-path {
+  fill: rgba(20, 184, 166, 0.6);
+  stroke: #5eead4;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 15px rgba(20, 184, 166, 0.6));
+}
+
+.svg-island-group.active .svg-hotspot-pin {
+  fill: #f59e0b;
+  transform: scale(1.3);
+}
+
+.svg-island-group.active .svg-island-label {
+  fill: #5eead4;
+  font-weight: 700;
+}
+
+/* Map Chips Container */
+.map-chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.chip-btn:hover {
+  background: rgba(20, 184, 166, 0.12);
+  color: #fff;
+}
+
+.chip-btn.active {
+  background: rgba(20, 184, 166, 0.25);
+  border-color: #14b8a6;
+  color: #5eead4;
+  font-weight: 700;
+}
+
+/* Region Detail Card */
+.region-detail-card {
+  background: #0d1e30;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.region-hero {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.region-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.region-hero:hover .region-img {
+  transform: scale(1.05);
+}
+
+.region-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 30, 48, 0.1) 0%, rgba(13, 30, 48, 0.95) 100%);
+}
+
+.region-badge-top {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+.region-rating {
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #f59e0b;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.region-hero-title {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  right: 24px;
+}
+
+.region-hero-title h3 {
+  font-family: var(--font-title, sans-serif);
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.region-hero-title p {
+  color: #14b8a6;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Region Body */
+.region-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.region-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rstat label {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.rstat strong {
+  color: #e2e8f0;
+  font-size: 0.88rem;
+}
+
+.region-description {
+  color: #94a3b8;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.region-highlights h4, .region-destinations h4 {
+  color: #fff;
+  font-size: 0.98rem;
+  margin-bottom: 10px;
+}
+
+.highlights-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.highlights-list li {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.highlights-list li span {
+  color: #14b8a6;
+  font-weight: bold;
+}
+
+.mini-destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mini-dest-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: 0.3s ease;
+}
+
+.mini-dest-card:hover {
+  background: rgba(20, 184, 166, 0.1);
+  border-color: rgba(20, 184, 166, 0.3);
+}
+
+.mini-cat {
+  font-size: 0.7rem;
+  color: #0ea5e9;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mini-dest-card strong {
+  color: #fff;
+  font-size: 0.88rem;
+}
+
+.mini-dest-card small {
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 992px) {
+  .map-content-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .map-section { padding: 80px 0; }
+  .region-stats-row { grid-template-columns: 1fr; }
+  .highlights-list { grid-template-columns: 1fr; }
+}

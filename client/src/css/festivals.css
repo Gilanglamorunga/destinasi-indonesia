@@ -1,0 +1,134 @@
+.festival-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 3rem auto 0 auto;
+  padding: 1rem 0;
+}
+
+.festival-timeline::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: linear-gradient(to bottom, #14b8a6, #0ea5e9);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .festival-timeline::after {
+    left: 20px;
+  }
+}
+
+.fest-item {
+  padding: 10px 40px;
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+}
+
+@media (max-width: 768px) {
+  .fest-item {
+    width: 100%;
+    padding-left: 50px;
+    padding-right: 15px;
+  }
+}
+
+.fest-item.left {
+  left: 0;
+}
+
+.fest-item.right {
+  left: 50%;
+}
+
+@media (max-width: 768px) {
+  .fest-item.right {
+    left: 0%;
+  }
+}
+
+.fest-item::after {
+  content: '🎉';
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  right: -18px;
+  background-color: #081421;
+  border: 2px solid var(--secondary, #14b8a6);
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .fest-item::after {
+    left: 2px;
+  }
+}
+
+.fest-item.right::after {
+  left: -18px;
+}
+
+@media (max-width: 768px) {
+  .fest-item.right::after {
+    left: 2px;
+  }
+}
+
+.fest-content {
+  padding: 1.5rem;
+  background: var(--surface, #10253d);
+  backdrop-filter: blur(16px);
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.35s ease;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+.fest-content:hover {
+  transform: translateY(-5px);
+  border-color: rgba(20, 184, 166, 0.3);
+}
+
+.fest-month {
+  display: inline-block;
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.fest-title {
+  font-family: var(--font-title, sans-serif);
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.fest-location {
+  font-size: 0.88rem;
+  color: var(--secondary, #14b8a6);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.fest-desc {
+  font-size: 0.92rem;
+  color: #b7c5d4;
+  line-height: 1.7;
+}

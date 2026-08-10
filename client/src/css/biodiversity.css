@@ -1,0 +1,51 @@
+/* ==========================================
+   BIODIVERSITY — override culture-explorer grid
+========================================== */
+
+#biodiversity-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  #biodiversity-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  #biodiversity-grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* taller image for fauna/flora cards */
+#biodiversity-grid-container .culture-item-img {
+  height: 220px;
+}
+
+#biodiversity-grid-container .culture-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+#biodiversity-grid-container .culture-item-card:hover .culture-item-img img {
+  transform: scale(1.07);
+}
+
+/* status badge */
+.bio-status-badge {
+  background: rgba(20, 184, 166, 0.12);
+  backdrop-filter: blur(12px);
+  color: #2dd4bf;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  display: inline-block;
+}

@@ -1,0 +1,267 @@
+/* ==========================================
+   TIMELINE SECTION
+========================================== */
+
+.timeline-section {
+  padding: 120px 0;
+  background: #07131f;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==========================================
+   OUTER LAYOUT  —  sidebar kiri | konten kanan
+========================================== */
+
+.timeline-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 56px;
+  margin-top: 64px;
+  align-items: start;
+}
+
+/* ==========================================
+   SIDEBAR KIRI — daftar tahun vertikal
+========================================== */
+
+.timeline-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 28px;
+  border-left: 3px solid rgba(20, 184, 166, 0.18);
+}
+
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  padding: 14px 0 14px 4px;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(6px);
+}
+
+/* dot pada garis vertikal */
+.timeline-circle {
+  position: absolute;
+  left: -38px;
+  top: 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0f1c2e;
+  border: 3px solid rgba(20, 184, 166, 0.4);
+  transition: 0.25s ease;
+  flex-shrink: 0;
+}
+
+.timeline-item:hover .timeline-circle,
+.timeline-item.active .timeline-circle {
+  background: #14b8a6;
+  border-color: #14b8a6;
+  box-shadow: 0 0 16px rgba(20, 184, 166, 0.5);
+  transform: scale(1.25);
+}
+
+.timeline-year {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(20, 184, 166, 0.6);
+  letter-spacing: 0.04em;
+  transition: color 0.25s;
+}
+
+.timeline-item.active .timeline-year {
+  color: #14b8a6;
+}
+
+.timeline-text h4 {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #7a90a4;
+  line-height: 1.45;
+  transition: color 0.25s;
+  margin: 0;
+}
+
+.timeline-item:hover .timeline-text h4,
+.timeline-item.active .timeline-text h4 {
+  color: #ffffff;
+}
+
+/* ==========================================
+   KONTEN KANAN — gambar + info
+========================================== */
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* --- gambar --- */
+
+.timeline-image {
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.5);
+}
+
+.timeline-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  border-radius: 22px;
+  transition: opacity 0.35s ease;
+}
+
+/* --- info card --- */
+
+.timeline-info {
+  background: rgba(15, 28, 46, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 32px 36px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#timeline-date {
+  display: inline-block;
+  width: max-content;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+#timeline-title {
+  color: #ffffff;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+#timeline-description {
+  color: #94a3b8;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  margin: 0;
+}
+
+.timeline-btn {
+  align-self: flex-start;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(20, 184, 166, 0.38);
+}
+
+/* fade transition */
+#timeline-image,
+#timeline-date,
+#timeline-title,
+#timeline-description {
+  transition: opacity 0.3s ease;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  .timeline-layout {
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* sidebar jadi pills horizontal */
+  .timeline-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-left: 0;
+    border-left: none;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .timeline-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: rgba(15, 28, 46, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    transform: none !important;
+  }
+
+  .timeline-item.active {
+    background: rgba(20, 184, 166, 0.15);
+    border-color: rgba(20, 184, 166, 0.4);
+  }
+
+  .timeline-circle {
+    display: none;
+  }
+
+  .timeline-text h4 {
+    font-size: 0.82rem;
+  }
+
+  .timeline-image img {
+    height: 260px;
+  }
+
+  .timeline-info {
+    padding: 22px 20px;
+  }
+
+  #timeline-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-section {
+    padding: 80px 0;
+  }
+
+  .timeline-image img {
+    height: 200px;
+  }
+}

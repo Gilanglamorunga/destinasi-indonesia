@@ -1,0 +1,108 @@
+.culture-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 2rem 0;
+}
+
+.culture-tab-btn {
+  background: rgba(16, 37, 61, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.culture-tab-btn:hover {
+  background: rgba(20, 184, 166, 0.15);
+  color: #ffffff;
+  border-color: rgba(20, 184, 166, 0.3);
+  transform: translateY(-2px);
+}
+
+.culture-tab-btn.active {
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.3);
+}
+
+.culture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.culture-item-card {
+  background: var(--surface, #10253d);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+}
+
+.culture-item-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(20, 184, 166, 0.3);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), 0 0 30px rgba(20, 184, 166, 0.15);
+}
+
+.culture-item-img {
+  height: 200px;
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.culture-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.culture-item-card:hover .culture-item-img img {
+  transform: scale(1.07);
+}
+
+.culture-item-info {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.culture-item-title {
+  font-family: var(--font-title, sans-serif);
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin-bottom: 0.2rem;
+}
+
+.culture-item-origin {
+  font-size: 0.88rem;
+  color: var(--secondary, #14b8a6);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.culture-item-desc {
+  font-size: 0.92rem;
+  color: #b7c5d4;
+  line-height: 1.7;
+}
