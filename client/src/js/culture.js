@@ -30,7 +30,7 @@ function renderCultureItems(cultures) {
           <img src="${item.image}" alt="${item.title}" loading="lazy" />
         </div>
         <div class="culture-content">
-          <span class="culture-province">📍 ${item.province}</span>
+          <span class="culture-province"> ${item.province}</span>
           <h3>${item.title}</h3>
           <p>${item.description}</p>
         </div>

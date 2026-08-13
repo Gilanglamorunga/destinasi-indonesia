@@ -1,7 +1,6 @@
 import { AuthStore } from '../utils/auth.js';
 
 export function Navbar() {
-  const user = AuthStore.getUser();
   const isAdmin = AuthStore.isAdmin();
 
   return `
@@ -10,12 +9,6 @@ export function Navbar() {
         <a class="logo" href="#hero" aria-label="Indonesia Explorer Home">
           <span class="logo-text">Indonesia Explorer</span>
         </a>
-
-        <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
 
         <nav class="nav-menu" id="nav-menu" aria-label="Navigasi utama">
           <a href="#hero">Beranda</a>
@@ -27,11 +20,27 @@ export function Navbar() {
           <a href="#culture">Budaya</a>
           <a href="#culinary">Kuliner</a>
           <a href="#timeline">Sejarah</a>
+          
+          <div class="mobile-nav-action">
+            <button class="nav-admin-btn" id="open-admin-trigger-mobile">
+              <span>${isAdmin ? '📊 Admin Dashboard' : '🔑 Admin Login'}</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="nav-actions">
           <button class="nav-admin-btn" id="open-admin-trigger">
             <span>${isAdmin ? '📊 Admin Dashboard' : '🔑 Admin Login'}</span>
           </button>
-        </nav>
+
+          <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </header>
   `;
 }
+

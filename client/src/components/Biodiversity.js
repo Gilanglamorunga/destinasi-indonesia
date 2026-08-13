@@ -3,7 +3,7 @@ export const Biodiversity = () => {
     <section class="culture-explorer-section section-padding" id="biodiversity">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">🌿 Biodiversitas Nusantara</span>
+          <span class="section-subtitle"> Biodiversitas Nusantara</span>
           <h2 class="section-title">Kekayaan Satwa Endemik Indonesia</h2>
           <p class="section-desc">Jelajahi keanekaragaman hayati dari Sabang sampai Merauke — mamalia, reptil, burung, dan biota laut yang menjadikan Indonesia sebagai salah satu negara megabiodiversitas terbesar di dunia.</p>
         </div>

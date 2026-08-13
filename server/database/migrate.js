@@ -104,7 +104,7 @@ async function runMigration() {
     if (provinces[0].count === 0) {
       await connection.query(`
         INSERT INTO provinces (name, island, capital, area_sqkm, population, image_url) VALUES
-('Bali', 'Nusa Tenggara', 'Denpasar', 5780.06, 4317400, '/assets/images/peta Interaktif Nusantara/pulau bali.jpg'),
+        ('Bali', 'Nusa Tenggara', 'Denpasar', 5780.06, 4317400, '/assets/images/peta Interaktif Nusantara/pulau bali.jpg'),
         ('DKI Jakarta', 'Jawa', 'Jakarta', 664.01, 10562000, '/assets/images/Eksplorasi Provinsi Nusantara/dki jakarta.png'),
         ('Jawa Barat', 'Jawa', 'Bandung', 35377.76, 48274000, '/assets/images/Eksplorasi Provinsi Nusantara/jawa barat.png'),
         ('Jawa Tengah', 'Jawa', 'Semarang', 32800.69, 36516000, '/assets/images/Eksplorasi Provinsi Nusantara/jawa tengah.png'),
@@ -122,8 +122,8 @@ async function runMigration() {
       await connection.query(`
         INSERT INTO destinations (province_id, name, island, category, description, ticket_price, operating_hours, gmaps_link, latitude, longitude, image_url, rating_avg, rating_count) VALUES
         (4, 'Candi Borobudur', 'Jawa', 'Sejarah', 'Candi Buddha terbesar di dunia yang dibangun pada abad ke-8 Masehi oleh Dinasti Syailendra. Borobudur diakui sebagai Situs Warisan Dunia UNESCO.', 50000.00, '06:00 - 17:00', 'https://maps.google.com/?q=-7.607874,110.203751', -7.607874, 110.203751, '/assets/images/destinations/borobudur.jpg', 4.9, 128),
-        (1, 'Tanah Lot', 'Bali', 'Alam', 'Pura laut yang berdiri anggun di atas batu karang besar di tepi samudra. Terkenal dengan pemandangan matahari terbenam yang memukau.', 30000.00, '07:00 - 19:00', 'https://maps.google.com/?q=-8.621213,115.086807', -8.621213, 115.086807, '/assets/images/destinations/bali.jpg', 4.8, 95),
         (8, 'Raja Ampat', 'Papua', 'Bahari', 'Kepulauan spektakuler di ujung timur Indonesia dengan keanekaragaman hayati laut tertinggi di planet bumi dan pemandangan karst ikonik.', 500000.00, '24 Jam', 'https://maps.google.com/?q=-0.232778,130.518611', -0.232778, 130.518611, '/assets/images/destinations/raja-ampat.jpg', 5.0, 210),
+        (1, 'Tanah Lot', 'Bali', 'Alam', 'Pura laut yang berdiri anggun di atas batu karang besar di tepi samudra. Terkenal dengan pemandangan matahari terbenam yang memukau.', 30000.00, '07:00 - 19:00', 'https://maps.google.com/?q=-8.621213,115.086807', -8.621213, 115.086807, '/assets/images/destinations/bali.jpg', 4.8, 95),
         (7, 'Taman Nasional Komodo', 'Nusa Tenggara', 'Petualangan', 'Habitat asli bagi Komodo (Varanus komodoensis), kadal terbesar di dunia. Dikelilingi pantai pasir merah muda dan bukit savana spektakuler.', 150000.00, '07:00 - 17:00', 'https://maps.google.com/?q=-8.558333,119.488889', -8.558333, 119.488889, '/assets/images/destinations/labuan-bajo.jpg', 4.9, 175),
         (6, 'Danau Toba', 'Sumatera', 'Alam', 'Danau vulkanik terbesar di dunia yang terbentuk akibat letusan gunung berapi super dahsyat. Di tengahnya terdapat Pulau Samosir yang kaya budaya Batak.', 20000.00, '24 Jam', 'https://maps.google.com/?q=2.6845,98.8756', 2.6845, 98.8756, '/assets/images/destinations/danau-toba.jpg', 4.8, 140)
       `);
@@ -171,12 +171,20 @@ await connection.query(`
     if (gallery[0].count === 0) {
       await connection.query(`
         INSERT INTO gallery (title, category, image_url) VALUES
-        ('Pesona Keindahan Sunset Tanah Lot', 'Destinasi', '/assets/images/destinations/bali.jpg'),
-        ('Keagungan Candi Borobudur di Pagi Hari', 'Sejarah', '/assets/images/destinations/borobudur.jpg'),
-('Kepulauan Karst Raja Ampat', 'Bahari', '/assets/images/destinations/raja-ampat.jpg'),
-        ('Kehidupan Liar Komodo NTT', 'Biodiversity', '/assets/images/Biodiversitas Nusantara/komodo.jpg')
+        ('Pantai Ora', 'Maluku', '/assets/images/gallery/pantai-ora.jpg'),
+        ('Kepulauan Kei', 'Maluku', '/assets/images/gallery/kepulauan-kei.jpg'),
+        ('Banda Neira', 'Maluku', '/assets/images/gallery/banda-neira.jpg'),
+        ('Danau Tolire', 'Maluku Utara', '/assets/images/gallery/danau-tolire.jpg'),
+        ('Pulau Morotai', 'Maluku Utara', '/assets/images/gallery/morotai.jpg'),
+        ('Wakatobi', 'Sulawesi Tenggara', '/assets/images/gallery/wakatobi.jpg'),
+        ('Danau Toba', 'Sumatera Utara', '/assets/images/gallery/danau-toba.jpg'),
+        ('Labuan Bajo', 'Nusa Tenggara Timur', '/assets/images/gallery/labuan-bajo.jpg'),
+        ('Pulau Komodo', 'Nusa Tenggara Timur', '/assets/images/gallery/pulau-komodo.jpg'),
+        ('Kawah Ijen', 'Jawa Timur', '/assets/images/gallery/kawah-ijen.jpg'),
+        ('Dieng Plateau', 'Jawa Tengah', '/assets/images/gallery/dieng.jpg'),
+        ('Candi Prambanan', 'DI Yogyakarta', '/assets/images/gallery/prambanan.jpg')
       `);
-      console.log('Sample Gallery seeded.');
+      console.log('Sample Gallery seeded (12 curated items).');
     }
 
     // Step 10: Seed Festivals if empty

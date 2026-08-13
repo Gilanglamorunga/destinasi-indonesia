@@ -37,6 +37,11 @@ export function initNavbar() {
   navLinks.forEach((link) => {
     link.addEventListener("click", () => setMenuState(false));
   });
+
+  const mobileAdminBtn = document.querySelector("#open-admin-trigger-mobile");
+  if (mobileAdminBtn) {
+    mobileAdminBtn.addEventListener("click", () => setMenuState(false));
+  }
  
   // Scroll Progress Bar & Navbar Scrolled state
   window.addEventListener("scroll", () => {

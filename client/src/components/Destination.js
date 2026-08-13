@@ -8,7 +8,7 @@ export function Destination() {
         <!-- Header -->
         <div class="section-header" data-aos="fade-up">
           <span class="section-tag">
-            🌴 Popular Destinations
+             Popular Destinations
           </span>
           <h2>
             Jelajahi Surga Wisata Indonesia

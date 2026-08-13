@@ -9,7 +9,7 @@ export function AdminSidebar(activeTab = 'dashboard') {
     { id: 'culture', label: 'Kelola Budaya', icon: '🎭' },
     { id: 'biodiversity', label: 'Kelola Biodiversity', icon: '🌿' },
     { id: 'gallery', label: 'Kelola Gallery', icon: '🖼️' },
-    { id: 'festival', label: 'Kelola Festival', icon: '🎉' },
+    // { id: 'festival', label: 'Kelola Festival', icon: '🎉' },
     { id: 'timeline', label: 'Kelola Timeline', icon: '📜' },
     { id: 'province', label: 'Kelola Province', icon: '🗺️' },
     { id: 'culinary', label: 'Kelola Culinary', icon: '🍲' },

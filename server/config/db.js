@@ -40,8 +40,20 @@ export const testConnection = async () => {
     return true;
   } catch (error) {
     isDbConnected = false;
-    console.warn(`⚠️ MySQL Connection Warning (${error.code || error.message}).`);
-    console.warn(`👉 Make sure MySQL/XAMPP service is running on ${dbConfig.host}:${dbConfig.port}.`);
+    console.warn(`\n⚠️  MySQL Connection Warning (${error.code || error.message})`);
+    if (error.code === 'ECONNREFUSED') {
+      console.warn(`👉 Layanan MySQL belum aktif di port ${dbConfig.port}.`);
+      console.warn(`👉 Solusi: Jalankan file 'start-mysql.bat' (atau jalankan 'net start MySQL267' di PowerShell Administrator / buka Services Windows).`);
+    } else if (error.code === 'ER_ACCESS_DENIED_ERROR') {
+      console.warn(`👉 Password atau username MySQL di server/.env salah.`);
+      console.warn(`👉 Cek kembali DB_USER dan DB_PASSWORD di file server/.env`);
+    } else if (error.code === 'ER_BAD_DB_ERROR') {
+      console.warn(`👉 Database '${dbConfig.database}' belum dibuat.`);
+      console.warn(`👉 Solusi: Jalankan perintah 'npm run migrate' untuk membuat database dan tabel otomatis.`);
+    } else {
+      console.warn(`👉 Pastikan MySQL Service/XAMPP sudah aktif pada ${dbConfig.host}:${dbConfig.port}.`);
+    }
+    console.warn('');
     return false;
   }
 };

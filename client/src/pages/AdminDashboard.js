@@ -15,7 +15,7 @@ export function AdminDashboardPage(stats = {}, activeTab = 'dashboard', contentH
           </div>
           <div>
             <button class="nav-admin-btn" id="btn-close-dashboard">
-              <span>← Kembali ke Website</span>
+              <span>Kembali ke Website</span>
             </button>
           </div>
         </header>
@@ -79,13 +79,13 @@ function renderDashboardOverview(stats = {}) {
           <p>Jumlah Gallery</p>
         </div>
       </div>
-      <div class="stat-card">
+      <!-- <div class="stat-card">
         <div class="stat-icon-wrapper">🎉</div>
         <div class="stat-info">
           <h3>${s.totalFestivals}</h3>
           <p>Jumlah Festival</p>
         </div>
-      </div>
+      </div> -->
       <div class="stat-card">
         <div class="stat-icon-wrapper">💬</div>
         <div class="stat-info">
@@ -203,7 +203,7 @@ async function loadDestinationManagementTab(container) {
       <div class="data-card-header">
         <h3 class="data-card-title">Kelola Destinasi</h3>
         <button class="btn-add-new" id="btn-add-destination">
-          <span>+ Tambah Destinasi</span>
+          <span> Tambah Destinasi</span>
         </button>
       </div>
       <p style="color: var(--text-muted);">Memuat data destinasi...</p>
@@ -219,7 +219,7 @@ async function loadDestinationManagementTab(container) {
         <div class="data-card-header">
           <h3 class="data-card-title">Kelola Destinasi Wisata (${destinations.length})</h3>
           <button class="btn-add-new" id="btn-add-destination">
-            <span>+ Tambah Destinasi</span>
+            <span> Tambah Destinasi</span>
           </button>
         </div>
         <div class="table-responsive">
@@ -447,7 +447,7 @@ async function loadCulinaryManagementTab(container) {
       <div class="data-card-header">
         <h3 class="data-card-title">Kelola Culinary</h3>
         <button class="btn-add-new" id="btn-add-culinary">
-          <span>+ Tambah Kuliner</span>
+          <span> Tambah Kuliner</span>
         </button>
       </div>
       <p style="color: var(--text-muted);">Memuat data kuliner...</p>
@@ -463,7 +463,7 @@ async function loadCulinaryManagementTab(container) {
         <div class="data-card-header">
           <h3 class="data-card-title">Kelola Kuliner Nusantara (${items.length})</h3>
           <button class="btn-add-new" id="btn-add-culinary">
-            <span>+ Tambah Kuliner</span>
+            <span>Tambah Kuliner</span>
           </button>
         </div>
         <div class="table-responsive">
@@ -642,7 +642,7 @@ async function loadGalleryManagementTab(container) {
       <div class="data-card-header">
         <h3 class="data-card-title">Kelola Gallery</h3>
         <button class="btn-add-new" id="btn-add-gallery">
-          <span>+ Tambah Foto</span>
+          <span> Tambah Foto</span>
         </button>
       </div>
       <p style="color: var(--text-muted);">Memuat data galeri...</p>
@@ -658,7 +658,7 @@ async function loadGalleryManagementTab(container) {
         <div class="data-card-header">
           <h3 class="data-card-title">Kelola Galeri Foto (${items.length})</h3>
           <button class="btn-add-new" id="btn-add-gallery">
-            <span>+ Tambah Foto</span>
+            <span> Tambah Foto</span>
           </button>
         </div>
         <div class="table-responsive">
@@ -828,7 +828,7 @@ async function loadFestivalManagementTab(container) {
       <div class="data-card-header">
         <h3 class="data-card-title">Kelola Festival</h3>
         <button class="btn-add-new" id="btn-add-festival">
-          <span>+ Tambah Festival</span>
+          <span> Tambah Festival</span>
         </button>
       </div>
       <p style="color: var(--text-muted);">Memuat data festival...</p>
@@ -844,7 +844,7 @@ async function loadFestivalManagementTab(container) {
         <div class="data-card-header">
           <h3 class="data-card-title">Kelola Event & Festival (${items.length})</h3>
           <button class="btn-add-new" id="btn-add-festival">
-            <span>+ Tambah Festival</span>
+            <span> Tambah Festival</span>
           </button>
         </div>
         <div class="table-responsive">
@@ -1033,7 +1033,7 @@ async function loadTimelineManagementTab(container) {
       <div class="data-card-header">
         <h3 class="data-card-title">Kelola Timeline</h3>
         <button class="btn-add-new" id="btn-add-timeline">
-          <span>+ Tambah Timeline</span>
+          <span> Tambah Timeline</span>
         </button>
       </div>
       <p style="color: var(--text-muted);">Memuat data timeline...</p>
@@ -1049,7 +1049,7 @@ async function loadTimelineManagementTab(container) {
         <div class="data-card-header">
           <h3 class="data-card-title">Kelola Garis Waktu Sejarah (${items.length})</h3>
           <button class="btn-add-new" id="btn-add-timeline">
-            <span>+ Tambah Timeline</span>
+            <span> Tambah Timeline</span>
           </button>
         </div>
         <div class="table-responsive">
@@ -1228,7 +1228,7 @@ async function loadCultureManagementTab(container) {
       <div class="data-card-header">
         <h3 class="data-card-title">Kelola Budaya</h3>
         <button class="btn-add-new" id="btn-add-culture">
-          <span>+ Tambah Budaya</span>
+          <span> Tambah Budaya</span>
         </button>
       </div>
       <p style="color: var(--text-muted);">Memuat data kebudayaan...</p>
@@ -1244,7 +1244,7 @@ async function loadCultureManagementTab(container) {
         <div class="data-card-header">
           <h3 class="data-card-title">Kelola Budaya Nusantara (${cultures.length})</h3>
           <button class="btn-add-new" id="btn-add-culture">
-            <span>+ Tambah Budaya</span>
+            <span> Tambah Budaya</span>
           </button>
         </div>
         <div class="table-responsive">
@@ -1422,7 +1422,7 @@ async function loadBiodiversityManagementTab(container) {
       <div class="data-card-header">
         <h3 class="data-card-title">Kelola Biodiversity</h3>
         <button class="btn-add-new" id="btn-add-bio">
-          <span>+ Tambah Biodiversity</span>
+          <span> Tambah Biodiversity</span>
         </button>
       </div>
       <p style="color: var(--text-muted);">Memuat data biodiversity...</p>
@@ -1438,7 +1438,7 @@ async function loadBiodiversityManagementTab(container) {
         <div class="data-card-header">
           <h3 class="data-card-title">Kelola Flora & Fauna Endemik (${items.length})</h3>
           <button class="btn-add-new" id="btn-add-bio">
-            <span>+ Tambah Biodiversity</span>
+            <span> Tambah Biodiversity</span>
           </button>
         </div>
         <div class="table-responsive">
@@ -1638,7 +1638,7 @@ async function loadProvinceManagementTab(container) {
       <div class="data-card-header">
         <h3 class="data-card-title">Kelola Province</h3>
         <button class="btn-add-new" id="btn-add-province">
-          <span>+ Tambah Provinsi</span>
+          <span> Tambah Provinsi</span>
         </button>
       </div>
       <p style="color: var(--text-muted);">Memuat data provinsi...</p>
@@ -1654,7 +1654,7 @@ async function loadProvinceManagementTab(container) {
         <div class="data-card-header">
           <h3 class="data-card-title">Kelola Data Provinsi (${provinces.length})</h3>
           <button class="btn-add-new" id="btn-add-province">
-            <span>+ Tambah Provinsi</span>
+            <span> Tambah Provinsi</span>
           </button>
         </div>
         <div class="table-responsive">

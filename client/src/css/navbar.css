@@ -8,41 +8,43 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 78px;
+    height: 74px;
     z-index: 1000;
     display: flex;
     align-items: center;
-    transition: background 0.35s ease, box-shadow 0.35s ease;
-    background: rgba(8, 20, 33, 0.35);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    transition: background 0.35s ease, box-shadow 0.35s ease, height 0.35s ease;
+    background: rgba(6, 14, 23, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .navbar.scrolled {
-    background: rgba(8, 20, 33, 0.94);
+    height: 68px;
+    background: rgba(6, 14, 23, 0.95);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.26);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    border-bottom-color: rgba(20, 184, 166, 0.2);
 }
 
 .navbar-container {
     width: 100%;
-    max-width: var(--container, 1280px);
+    max-width: 1380px;
     margin: 0 auto;
-    padding: 0 36px;
+    padding: 0 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
     height: 100%;
 }
 
-/* Logo - Indonesian Flag Inspired */
+/* Logo */
 .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     color: #ffffff;
     text-decoration: none;
     flex-shrink: 0;
@@ -50,19 +52,21 @@
 
 .logo-text {
     font-family: var(--font-title, "Poppins", sans-serif);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: #ffffff;
-    letter-spacing: -0.4px;
+    letter-spacing: -0.3px;
     white-space: nowrap;
-    padding: 8px 12px;
+    padding: 7px 14px;
     background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 999px;
-    transition: background 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 .logo-text:hover {
-    background: rgba(20, 184, 166, 0.12);
+    background: rgba(20, 184, 166, 0.15);
+    border-color: rgba(20, 184, 166, 0.3);
 }
 
 /* Navigation Menu */
@@ -70,25 +74,26 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
+    flex-wrap: nowrap;
+    gap: clamp(8px, 1.2vw, 18px);
     list-style: none;
     margin: 0;
     padding: 0;
     flex: 1;
+    overflow: hidden;
 }
 
 .nav-menu a {
     position: relative;
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: clamp(0.8rem, 0.88vw, 0.92rem);
     font-weight: 500;
     text-decoration: none;
-    padding: 8px 0;
+    padding: 6px 2px;
     cursor: pointer;
     transition: color 0.25s ease, transform 0.25s ease;
     white-space: nowrap;
-    min-width: max-content;
+    flex-shrink: 0;
 }
 
 .nav-menu a:hover {
@@ -96,49 +101,87 @@
     transform: translateY(-1px);
 }
 
-.nav-menu a:hover {
-    color: #14b8a6;
-    transform: translateY(-1px);
-}
-
-/* Active Menu - Underline Only */
+/* Active Menu - Underline Indicator */
 .nav-menu a.active {
     color: #14b8a6;
-    font-weight: 500;
-    font-size: 0.95rem;
+    font-weight: 600;
 }
 
 .nav-menu a.active::after {
     content: "";
     position: absolute;
     left: 0;
-    bottom: -4px;
+    bottom: -2px;
     width: 100%;
     height: 2px;
     background: #14b8a6;
     border-radius: 2px;
+    box-shadow: 0 0 8px rgba(20, 184, 166, 0.6);
 }
 
-@media (max-width: 1200px) {
-    .nav-menu {
-        gap: 14px;
-    }
+/* Right Nav Actions (Admin Button & Toggle) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.nav-admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 16px;
+    background: linear-gradient(135deg, #14b8a6, #06b6d4);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.nav-admin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.55);
+    filter: brightness(1.08);
+}
+
+.nav-admin-btn:active {
+    transform: translateY(0);
+}
+
+.mobile-nav-action {
+    display: none;
 }
 
 /* Hamburger Toggle */
 .nav-toggle {
     display: none;
-    width: 44px;
-    height: 44px;
-    border: none;
-    background: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
     cursor: pointer;
-    padding: 10px;
+    padding: 8px;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 5px;
     z-index: 1002;
+    transition: all 0.25s ease;
+}
+
+.nav-toggle:hover {
+    background: rgba(20, 184, 166, 0.15);
+    border-color: rgba(20, 184, 166, 0.3);
 }
 
 body.menu-open {
@@ -147,11 +190,11 @@ body.menu-open {
 
 .nav-toggle span {
     display: block;
-    width: 24px;
+    width: 20px;
     height: 2px;
     background: #ffffff;
     border-radius: 2px;
-    transition: all 0.35s ease;
+    transition: all 0.3s ease;
 }
 
 /* Hamburger Active State */
@@ -168,35 +211,59 @@ body.menu-open {
 }
 
 /* =============================
-   RESPONSIVE - Tablet & Mobile
+   RESPONSIVE - Breakpoints
 ============================= */
 
-@media (max-width: 968px) {
+@media (max-width: 1180px) {
     .navbar-container {
-        padding: 0 22px;
+        padding: 0 18px;
+        gap: 10px;
+    }
+
+    .nav-menu {
+        gap: 8px;
+    }
+
+    .nav-menu a {
+        font-size: 0.8rem;
+    }
+
+    .nav-admin-btn {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar-container {
+        padding: 0 16px;
     }
 
     .nav-toggle {
         display: flex;
     }
 
+    .nav-actions .nav-admin-btn {
+        display: none;
+    }
+
     .nav-menu {
         position: fixed;
-        top: 78px;
+        top: 74px;
         right: -100%;
-        width: 280px;
-        height: calc(100vh - 78px);
+        width: 290px;
+        height: calc(100vh - 74px);
         background: #081421;
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         justify-content: flex-start;
-        padding: 32px 24px;
-        gap: 18px;
-        transition: right 0.35s ease;
+        padding: 24px 20px;
+        gap: 12px;
+        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         overflow-y: auto;
-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
-        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: -10px 0 35px rgba(0, 0, 0, 0.5);
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-menu.open {
@@ -204,27 +271,47 @@ body.menu-open {
     }
 
     .nav-menu a {
-        font-size: 1rem;
+        font-size: 0.95rem;
         width: 100%;
-        padding: 8px 0;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        transition: all 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+        background: rgba(20, 184, 166, 0.12);
+        color: #14b8a6;
     }
 
     .nav-menu a.active::after {
-        bottom: 4px;
+        display: none;
+    }
+
+    .mobile-nav-action {
+        display: block;
+        margin-top: 10px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-nav-action .nav-admin-btn {
+        width: 100%;
+        padding: 10px 16px;
+        font-size: 0.88rem;
     }
 }
 
 @media (max-width: 480px) {
-    .navbar-container {
-        padding: 0 16px;
-    }
-
     .logo-text {
         font-size: 1rem;
+        padding: 6px 10px;
     }
 
     .nav-menu {
-        width: 100%;
-        padding: 28px 20px;
+        width: 85%;
+        max-width: 320px;
     }
 }
+

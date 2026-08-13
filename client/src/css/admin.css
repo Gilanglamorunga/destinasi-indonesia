@@ -12,27 +12,31 @@
   overflow: hidden;
 }
 
-/* ─── Admin Nav Button in Navbar ─── */
+/* ─── Admin Nav Button in Navbar & Topbar ─── */
 .nav-admin-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: linear-gradient(135deg, #14b8a6, #06b6d4);
   color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.82rem;
   cursor: pointer;
-  transition: var(--transition);
-  box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
   letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-admin-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(20, 184, 166, 0.5);
+  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.55);
+  filter: brightness(1.08);
 }
 
 /* ─── Modal Overlay (for login modal & CRUD modals) ─── */

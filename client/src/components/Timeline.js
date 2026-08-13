@@ -9,7 +9,7 @@ export function Timeline() {
         <div class="section-header">
 
             <span class="section-tag">
-                🏛 Sejarah Indonesia
+            Sejarah Indonesia
             </span>
 
             <h2>
@@ -46,7 +46,7 @@ export function Timeline() {
                     <span id="timeline-date"></span>
                     <h3 id="timeline-title">Memuat data...</h3>
                     <p id="timeline-description">Silakan tunggu sebentar.</p>
-                    <button class="timeline-btn">Explore History →</button>
+                    <!-- <button class="timeline-btn">Explore History →</button> -->
                 </div>
 
             </div>

@@ -52,7 +52,7 @@ export function initMap() {
 
     // Update Header Tooltip Text
     if (mapHoverTooltipText) {
-      mapHoverTooltipText.innerHTML = `Wilayah Aktif: <strong style="color: #14b8a6">${island.name}</strong>`;
+      mapHoverTooltipText.innerHTML = ` <strong style="color: #14b8a6">${island.name}</strong>`;
     }
 
     // Smooth transition effect on Region Card
@@ -73,7 +73,7 @@ export function initMap() {
 
       if (regionHighlightsList) {
         regionHighlightsList.innerHTML = island.highlights
-          .map((h) => `<li><span>✓</span> ${h}</li>`)
+          .map((h) => `<li><span>●</span> ${h}</li>`)
           .join("");
       }
 
@@ -84,7 +84,7 @@ export function initMap() {
             <div class="mini-dest-card">
               <span class="mini-cat">${d.category}</span>
               <strong>${d.name}</strong>
-              <small>📍 ${d.location}</small>
+              <small>${d.location}</small>
             </div>
           `
           )
@@ -107,12 +107,12 @@ export function initMap() {
   });
 
   // Event Listeners for Chips
-  chipBtns.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const id = chip.getAttribute("data-id");
-      selectIsland(id);
-    });
-  });
+  // chipBtns.forEach((chip) => {
+  //   chip.addEventListener("click", () => {
+  //     const id = chip.getAttribute("data-id");
+  //     selectIsland(id);
+  //   });
+  // });
 
   // Event Listeners for Real SVG Province Paths
   provincePaths.forEach((path) => {
@@ -123,12 +123,12 @@ export function initMap() {
       if (regionId) selectIsland(regionId);
     });
 
-    path.addEventListener("mouseenter", () => {
-      if (mapHoverTooltipText && regionId) {
-        const island = islands.find((i) => i.id === regionId);
-        mapHoverTooltipText.innerHTML = `📍 <strong>${provTitle}</strong> (${island ? island.name : ""})`;
-      }
-    });
+    // path.addEventListener("mouseenter", () => {
+    //   if (mapHoverTooltipText && regionId) {
+    //     const island = islands.find((i) => i.id === regionId);
+    //     mapHoverTooltipText.innerHTML = `📍 <strong>${provTitle}</strong> (${island ? island.name : ""})`;
+    //   }
+    // });
   });
 
   // Initialize default active island (Sumatera)

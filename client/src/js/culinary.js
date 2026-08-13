@@ -22,8 +22,8 @@ function mapApiCulinary(c) {
     name: c.name || "Kuliner Nusantara",
     origin: c.origin || c.province_name || "Indonesia",
     image: resolveImageUrlOrDefault(c.image_url),
-    rating: c.rating || "4.8 ⭐",
-    prepTime: c.prep_time || "45 Menit",
+    // rating: c.rating || "4.8 ⭐",
+    // prepTime: c.prep_time || "45 Menit",
     description: c.description || "",
     history: c.history || c.description || "",
     ingredients: safeParseJson(c.ingredients),
@@ -49,11 +49,11 @@ function renderCulinaryCards(items) {
     <div class="culinary-card" data-id="${item.id}">
       <div class="culinary-img-box">
         <img src="${item.image}" alt="${item.name}">
-        <span class="culinary-rating">${item.rating}</span>
+        <!-- <span class="culinary-rating">${item.rating}</span> -->
       </div>
       <div class="culinary-content">
         <h3 class="culinary-name">${item.name}</h3>
-        <div class="culinary-origin">${item.origin} &nbsp;•&nbsp; ${item.prepTime || "Khas Nusantara"}</div>
+        <div class="culinary-origin">${item.origin} &nbsp; <!-- •&nbsp; ${item.prepTime || "Khas Nusantara"} --> </div>
         <p class="culinary-history">${(item.history || item.description || "").substring(0, 100)}...</p>
         <button class="view-recipe-btn" data-id="${item.id}">Lihat Detail</button>
       </div>

@@ -57,7 +57,7 @@ export function MapSection() {
         <!-- Header -->
         <div class="section-header text-center" data-aos="fade-up">
           <span class="section-tag">
-            🗺️ Peta Interaktif Nusantara
+             Peta Interaktif Nusantara
           </span>
           <h2>
             Jelajahi 7 Wilayah Utama Indonesia
@@ -90,7 +90,7 @@ export function MapSection() {
           <!-- Real SVG Map Indonesia Graphic -->
           <div class="map-graphic-card">
             <div class="map-graphic-header">
-              <span class="map-pulse">🔴 Live Map Selector — Peta Indonesia</span>
+              <span class="map-pulse"> Peta Indonesia</span>
               <p id="map-hover-tooltip">Arahkan kursor atau klik wilayah pulau</p>
             </div>
             
@@ -104,15 +104,6 @@ export function MapSection() {
 
               <!-- Quick region chips -->
               <div class="map-chips-container">
-                ${islands
-                  .map(
-                    (isl, idx) => `
-                  <button class="chip-btn ${idx === 0 ? "active" : ""}" data-id="${isl.id}">
-                    📍 ${isl.name}
-                  </button>
-                `
-                  )
-                  .join("")}
               </div>
             </div>
           </div>
@@ -129,11 +120,11 @@ export function MapSection() {
               />
               <div class="region-hero-overlay"></div>
               <div class="region-badge-top">
-                <span class="region-rating" id="region-rating">⭐ ${initialIsland.rating} / 5.0</span>
+                <!-- <span class="region-rating" id="region-rating">⭐ ${initialIsland.rating} / 5.0</span> -->
               </div>
               <div class="region-hero-title">
-                <h3 id="region-name">${initialIsland.name}</h3>
-                <p id="region-tagline">${initialIsland.tagline}</p>
+               <!-- <h3 id="region-name">${initialIsland.name}</h3>
+                <p id="region-tagline">${initialIsland.tagline}</p> -->
               </div>
             </div>
 
@@ -162,7 +153,7 @@ export function MapSection() {
 
               <!-- Highlights -->
               <div class="region-highlights">
-                <h4>✨ Daya Tarik Utama</h4>
+                <h4> Daya Tarik Utama</h4>
                 <ul class="highlights-list" id="region-highlights-list">
                   ${initialIsland.highlights
                     .map((h) => `<li><span>✓</span> ${h}</li>`)
@@ -172,7 +163,7 @@ export function MapSection() {
 
               <!-- Destinasi Populer List -->
               <div class="region-destinations">
-                <h4>🌴 Destinasi Populer di Wilayah Ini</h4>
+                <h4> Destinasi Populer di Wilayah Ini</h4>
                 <div class="mini-destinations-grid" id="region-destinations-grid">
                   ${initialIsland.destinations
                     .map(
@@ -180,7 +171,7 @@ export function MapSection() {
                     <div class="mini-dest-card">
                       <span class="mini-cat">${d.category}</span>
                       <strong>${d.name}</strong>
-                      <small>📍 ${d.location}</small>
+                      <small> ${d.location}</small>
                     </div>
                   `
                     )

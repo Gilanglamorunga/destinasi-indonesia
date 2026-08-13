@@ -7,7 +7,7 @@ export function Culture() {
         <div class="section-header">
 
           <span class="section-tag">
-            🎭 Indonesian Culture
+             Indonesian Culture
           </span>
 
           <h2>

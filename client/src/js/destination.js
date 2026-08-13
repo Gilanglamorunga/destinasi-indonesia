@@ -74,7 +74,7 @@ export function renderDestinationCards(destinations) {
       <div class="card-content">
         <div class="card-top">
           <span class="location">
-            📍 ${item.location}
+             ${item.location}
           </span>
         </div>
 
@@ -87,9 +87,9 @@ export function renderDestinationCards(destinations) {
         </p>
 
         <div class="card-footer">
-          <span class="best-time-mini">🗓️ ${item.bestTime || 'Sepanjang Tahun'}</span>
+          <span class="best-time-mini"> ${item.bestTime || 'Sepanjang Tahun'}</span>
           <button class="explore-btn" data-id="${item.id}">
-            Explore →
+            Explore
           </button>
         </div>
       </div>

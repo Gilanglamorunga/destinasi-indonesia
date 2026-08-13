@@ -12,7 +12,7 @@ export function openDestinationModal(destData) {
       <img src="${destData.image}" alt="${destData.title}">
       <div class="modal-hero-overlay">
         <h2 class="modal-title">${destData.title}</h2>
-        <div class="modal-subtitle">📍 ${destData.location} &nbsp;•&nbsp; ⭐ ${destData.rating || '4.9'} / 5.0</div>
+        <div class="modal-subtitle"> ${destData.location} &nbsp;•&nbsp; ⭐ ${destData.rating || '4.9'} / 5.0</div>
       </div>
     </div>
 
@@ -27,54 +27,18 @@ export function openDestinationModal(destData) {
       <div class="modal-grid-info">
         <div class="info-item">
           <span class="label">Waktu Terbaik</span>
-          <span class="value">🗓️ ${destData.bestTime || 'Sepanjang Tahun'}</span>
+          <span class="value"> ${destData.bestTime || 'Sepanjang Tahun'}</span>
         </div>
         <div class="info-item">
           <span class="label">Estimasi Budget</span>
-          <span class="value">💰 ${destData.budget || 'Rp 2.000.000 - Rp 10.000.000'}</span>
+          <span class="value"> ${destData.budget || 'Rp 2.000.000 - Rp 10.000.000'}</span>
         </div>
         <div class="info-item">
           <span class="label">Kategori</span>
-          <span class="value">🏷️ ${destData.category || 'Wisata'}</span>
+          <span class="value"> ${destData.category || 'Wisata'}</span>
         </div>
       </div>
 
-      ${destData.activities?.length ? `
-        <div>
-          <h3 class="modal-section-title">Aktivitas Populer</h3>
-          <ul class="modal-list">
-            ${destData.activities.map(act => `<li>🎯 ${act}</li>`).join('')}
-          </ul>
-        </div>
-      ` : ''}
-
-      ${destData.culinary?.length ? `
-        <div>
-          <h3 class="modal-section-title">Kuliner Khas</h3>
-          <ul class="modal-list">
-            ${destData.culinary.map(cul => `<li>🍲 ${cul}</li>`).join('')}
-          </ul>
-        </div>
-      ` : ''}
-
-      ${destData.highlights?.length ? `
-        <div>
-          <h3 class="modal-section-title">Highlight Utama</h3>
-          <ul class="modal-list">
-            ${destData.highlights.map(hl => `<li>✨ ${hl}</li>`).join('')}
-          </ul>
-        </div>
-      ` : ''}
-
-      ${destData.transport ? `
-        <div>
-          <h3 class="modal-section-title">Akses Transportasi</h3>
-          <p style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); font-size: 0.95rem; color: rgba(255,255,255,0.8);">
-            ✈️ ${destData.transport}
-          </p>
-        </div>
-      ` : ''}
-    </div>
   `;
 
   overlay.classList.add("active");

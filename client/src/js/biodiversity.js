@@ -47,7 +47,7 @@ export function initBiodiversity() {
     const tabsWrap = document.querySelector(".culture-tabs");
     if (!tabsWrap) return;
 
-    const icons = { mamalia: "🦁", reptil: "🦎", burung: "🦜", laut: "🐠", fauna: "🐾", flora: "🌿" };
+    const icons = { mamalia: "", reptil: "", burung: "", laut: "", fauna: "", flora: "" };
 
     tabsWrap.innerHTML = categories
       .map(
@@ -56,7 +56,7 @@ export function initBiodiversity() {
         class="culture-tab-btn ${idx === 0 ? "active" : ""}" 
         data-category="${cat.id}"
       >
-        ${icons[cat.id] || (cat.icon === "flora" ? "🌿" : "🐾")} ${cat.label}
+        ${icons[cat.id] || (cat.icon === "flora" ? "🌿" : "")} ${cat.label}
       </button>
     `
       )
@@ -95,10 +95,10 @@ export function initBiodiversity() {
         </div>
         <div class="culture-item-info">
           <h3 class="culture-item-title">${item.name}</h3>
-          <div class="culture-item-origin">📍 ${item.habitat}</div>
+          <div class="culture-item-origin"> ${item.habitat}</div>
           <p class="culture-item-desc">${item.latinName ? `<em>${item.latinName}</em> — ` : ""}${item.fact}</p>
           <div style="margin-top: 0.75rem;">
-            <span class="bio-status-badge">🔴 ${item.status}</span>
+          <!--  <span class="bio-status-badge"> ${item.status}</span> -->
           </div>
         </div>
       </div>

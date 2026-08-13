@@ -7,7 +7,7 @@ export function Gallery() {
     <div class="section-header">
 
       <span class="section-tag">
-        📸 Gallery Indonesia
+         Gallery Indonesia
       </span>
 
       <h2>

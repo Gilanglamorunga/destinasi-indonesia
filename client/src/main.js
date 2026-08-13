@@ -85,27 +85,31 @@ function openDashboardView() {
 }
 
 function updateNavbarAdminBtn() {
-  const adminBtn = document.querySelector('#open-admin-trigger');
-  if (adminBtn) {
-    adminBtn.innerHTML = `<span>${AuthStore.isAdmin() ? '📊 Admin Dashboard' : '🔑 Admin Login'}</span>`;
+  const isAdmin = AuthStore.isAdmin();
+  const label = isAdmin ? '📊 Admin Dashboard' : '🔑 Admin Login';
+  const adminBtns = document.querySelectorAll('#open-admin-trigger, #open-admin-trigger-mobile');
+  adminBtns.forEach(btn => {
+    btn.innerHTML = `<span>${label}</span>`;
+  });
+}
+
+function handleAdminTriggerClick() {
+  if (AuthStore.isAdmin()) {
+    openDashboardView();
+  } else {
+    const modal = document.querySelector('#admin-login-modal');
+    if (modal) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
   }
 }
 
-// Initialize Admin Trigger
-const adminTrigger = document.querySelector('#open-admin-trigger');
-if (adminTrigger) {
-  adminTrigger.addEventListener('click', () => {
-    if (AuthStore.isAdmin()) {
-      openDashboardView();
-    } else {
-      const modal = document.querySelector('#admin-login-modal');
-      if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-  });
-}
+// Initialize Admin Triggers (Desktop & Mobile)
+const adminTriggers = document.querySelectorAll('#open-admin-trigger, #open-admin-trigger-mobile');
+adminTriggers.forEach(trigger => {
+  trigger.addEventListener('click', handleAdminTriggerClick);
+});
 
 // Initialize Admin Login Modal handler
 initAdminLoginModal((user) => {
